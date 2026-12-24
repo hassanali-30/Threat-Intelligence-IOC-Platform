@@ -222,9 +222,11 @@ class IOCStore:
         return int(row["id"])
 
     def search(self, query: str = "", limit: int = 100) -> list[dict[str, Any]]:
-        pattern = f"%{query.lower()}%"
+        escaped_query = query.lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        pattern = f"%{escaped_query}%"
         rows = self.connection.execute(
-            """SELECT * FROM iocs WHERE lower(value) LIKE ? OR lower(indicator_type) LIKE ?
+            """SELECT * FROM iocs WHERE lower(value) LIKE ? ESCAPE '\\'
+               OR lower(indicator_type) LIKE ? ESCAPE '\\'
                ORDER BY score DESC LIMIT ?""", (pattern, pattern, limit)
         ).fetchall()
         return [dict(row) for row in rows]
