@@ -13,4 +13,4 @@ dependencies = []
 test = ["pytest>=8,<9"]
 
 [project.scripts]
-threat-intel = "threat_intel:main"
+threat-intel-gui = "threat_intel_gui:main"
